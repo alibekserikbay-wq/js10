@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense List</title>
+  </head>
+  <body style="background-color: aliceblue; font-family: sans-serif">
+    <h1 style="text-align: center">Expense List</h1>
+    <p style="text-align: center">Add what you spend</p>
+
+    <div
+      style="
+        width: 400px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      "
+    >
+      <h3>Add Expense</h3>
+      <hr />
+      <p>Name:</p>
+      <input
+        id="expense-name"
+        style="width: 380px; height: 30px"
+        type="text"
+        placeholder="Taxi"
+      />
+      <p>Amount:</p>
+      <input
+        id="expense-amount"
+        style="width: 380px; height: 30px"
+        type="number"
+        placeholder="0"
+      />
+      <button
+        id="add-btn"
+        style="
+          width: 390px;
+          height: 40px;
+          margin-top: 20px;
+          background-color: blue;
+          color: white;
+          font-size: 20px;
+          border: none;
+          cursor: pointer;
+          border-radius: 5px;
+        "
+      >
+        Add
+      </button>
+    </div>
+
+    <div style="text-align: center">
+      <div
+        id="total-display"
+        style="
+          width: 410px;
+          margin: 20px auto;
+          background-color: rgba(235, 228, 228, 0.9);
+          padding: 20px;
+          border-radius: 10px;
+          font-weight: bold;
+          font-size: 20px;
+        "
+      >
+        Total: 0
+      </div>
+    </div>
+
+    <div
+      style="
+        width: 400px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 50px;
+      "
+    >
+      <h3>Expenses</h3>
+      <hr />
+      <div id="expense-list">
+        <p style="color: gray; text-align: center">Тізім бос...</p>
+      </div>
+    </div>
+
+    <script>
+      const nameInput = document.getElementById("expense-name");
+      const amountInput = document.getElementById("expense-amount");
+      const addBtn = document.getElementById("add-btn");
+      const expenseList = document.getElementById("expense-list");
+      const totalDisplay = document.getElementById("total-display");
+
+      let total = 0;
+
+      addBtn.addEventListener("click", function () {
+        const name = nameInput.value;
+        const amount = parseFloat(amountInput.value);
+
+        if (name === "" || isNaN(amount) || amount <= 0) {
+          alert("Өтініш, шығын атын және сомасын дұрыс енгізіңіз!");
+          return;
+        }
+
+        if (total === 0) {
+          expenseList.innerHTML = "";
+        }
+
+        const itemDiv = document.createElement("div");
+        itemDiv.style.display = "flex";
+        itemDiv.style.justifyContent = "space-between";
+        itemDiv.innerHTML = `<p>${name}</p><p>${amount}</p>`;
+
+        expenseList.appendChild(itemDiv);
+        expenseList.appendChild(document.createElement("hr"));
+
+        total += amount;
+        totalDisplay.innerText = `Total: ${total}`;
+
+        nameInput.value = "";
+        amountInput.value = "";
+      });
+    </script>
+  </body>
+</html>
